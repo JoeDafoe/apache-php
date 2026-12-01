@@ -1,4 +1,4 @@
-name: Build Apache Energy Image
+name: Build Apache PHP Images
 
 on:
   push:
@@ -26,11 +26,13 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Build and push
+      - name: Build and push PHP 8.4
         uses: docker/build-push-action@v6
         with:
           context: .
+          file: ./Dockerfile
           push: true
+          platforms: linux/amd64
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/apache-php:latest
             ${{ secrets.DOCKERHUB_USERNAME }}/apache-php:php8.4
@@ -44,5 +46,3 @@ jobs:
           platforms: linux/amd64
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/apache-php:php8.6
-
-          platforms: linux/amd64
