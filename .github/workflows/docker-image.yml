@@ -33,5 +33,16 @@ jobs:
           push: true
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/apache-php:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/apache-php:php8.4
+
+      - name: Build and push PHP 8.6
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile.php86
+          push: true
+          platforms: linux/amd64
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/apache-php:php8.6
 
           platforms: linux/amd64
